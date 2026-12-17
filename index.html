@@ -1,60 +1,27 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Does Pi really have everything in it?</title>
   <style>
-    :root {
-      --bg: #fbfbf9;
-      --surface: #ffffff;
-      --surface-muted: #f4f4f5;
-      --border: #e4e4e7;
-      --border-strong: #d4d4d8;
-      --text: #18181b;
-      --text-muted: #52525b;
-      --accent: #1d4ed8;
-      --accent-hover: #1e40af;
-      --accent-soft: #dbeafe;
-      --accent-soft-text: #1e3a8a;
-      --danger: #b91c1c;
-      --danger-bg: #fef2f2;
-      --danger-border: #fecaca;
-      --ok: #15803d;
-      --ok-bg: #f0fdf4;
-      --ok-border: #bbf7d0;
-      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-      --max-pct: 20;
-    }
-
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-    }
-
-    html {
-      color-scheme: light;
-    }
-
+    *, *::before, *::after { box-sizing: border-box; }
+    html { color-scheme: light; }
     body {
-      margin: 0;
-      background-color: var(--bg);
-      color: var(--text);
-      font-family: var(--font-sans);
-      font-size: 1rem;
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
+      max-width: 680px;
+      margin: 2rem auto 4rem;
+      padding: 0 1rem;
+      background: #fff;
+      color: #111;
+      font-family: system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
     }
-
-    .page {
-      max-width: 700px;
-      margin: 0 auto;
-      padding: 2.5rem 1.25rem 4rem;
-    }
-
+    h1 { margin: 0 0 0.6rem; font-size: 1.75rem; line-height: 1.25; }
+    h2 { margin: 0 0 0.6rem; font-size: 1.25rem; line-height: 1.3; }
+    p { margin: 0 0 0.9rem; }
+    hr { border: 0; border-top: 1px solid #ddd; margin: 2rem 0; }
+    code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.92em; }
     .visually-hidden:where(:not(:focus-within, :active)) {
       position: absolute !important;
       clip-path: inset(50%) !important;
@@ -66,446 +33,141 @@
       border: 0 !important;
       white-space: nowrap !important;
     }
-
     :where(a, button, input, [tabindex]):focus-visible {
-      outline: 2px solid var(--accent);
+      outline: 2px solid #111;
       outline-offset: 2px;
     }
-
-    header {
-      margin-bottom: 2.25rem;
-      padding-bottom: 1.5rem;
-      border-bottom: 1px solid var(--border);
-    }
-
-    h1 {
-      margin: 0 0 0.75rem;
-      font-size: clamp(1.75rem, 4vw, 2.25rem);
-      line-height: 1.18;
-      letter-spacing: -0.02em;
-    }
-
-    h2 {
-      margin: 0 0 0.65rem;
-      font-size: 1.28rem;
-      line-height: 1.3;
-      letter-spacing: -0.01em;
-    }
-
-    p {
-      margin: 0 0 1rem;
-    }
-
-    p:last-child {
-      margin-bottom: 0;
-    }
-
-    .lead {
-      font-size: 1.0625rem;
-      color: var(--text);
-    }
-
-    .gen-status {
-      margin-top: 0.9rem;
-      display: inline-block;
-      font-family: var(--font-mono);
-      font-variant-numeric: tabular-nums;
-      font-size: 0.8125rem;
-      color: var(--text-muted);
-      background-color: var(--surface-muted);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 0.28rem 0.6rem;
-    }
-
-    section+section {
-      margin-top: 2.75rem;
-      padding-top: 2.25rem;
-      border-top: 1px solid var(--border);
-    }
-
-    .section-prompt {
-      color: var(--text-muted);
-      margin-bottom: 1.1rem;
-    }
-
-    /* Search controls */
-    .search-form {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      align-items: flex-end;
-      margin-bottom: 0.75rem;
-    }
-
-    .search-field {
-      flex: 1 1 220px;
-      display: flex;
-      flex-direction: column;
-      gap: 0.3rem;
-    }
-
-    .search-field label {
-      font-size: 0.875rem;
-      font-weight: 600;
-      color: var(--text);
-    }
-
-    .search-field input {
-      width: 100%;
-      min-block-size: 40px;
-      padding: 0.5rem 0.75rem;
-      font-family: var(--font-mono);
-      font-variant-numeric: tabular-nums;
-      font-size: 1rem;
-      color: var(--text);
-      background-color: var(--surface);
-      border: 1px solid var(--border-strong);
-      border-radius: 6px;
-    }
-
-    .search-field input:focus {
-      border-color: var(--accent);
-    }
-
-    button {
-      font-family: var(--font-sans);
-      font-size: 0.9375rem;
-      font-weight: 500;
-      line-height: 1.2;
-      min-block-size: 36px;
-      padding: 0.45rem 0.85rem;
-      border-radius: 6px;
-      border: 1px solid var(--border-strong);
-      background-color: var(--surface);
-      color: var(--text);
-      cursor: pointer;
-      transition: background-color 140ms ease-out, border-color 140ms ease-out, scale 120ms ease-out;
-    }
-
-    button:hover {
-      background-color: var(--surface-muted);
-      border-color: #a1a1aa;
-    }
-
-    button:active {
-      scale: 0.98;
-    }
-
-    .btn-primary {
-      min-block-size: 40px;
-      padding: 0.5rem 1rem;
-      background-color: var(--accent);
-      border-color: var(--accent);
-      color: #ffffff;
-    }
-
-    .btn-primary:hover {
-      background-color: var(--accent-hover);
-      border-color: var(--accent-hover);
-    }
-
-    .quick-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.45rem;
-      margin-bottom: 1rem;
-    }
-
-    .quick-label {
-      font-size: 0.8125rem;
-      color: var(--text-muted);
-      margin-right: 0.15rem;
-    }
-
-    .chip-btn {
-      font-family: var(--font-mono);
-      font-size: 0.8125rem;
+    label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
+    .row { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin-bottom: 0.6rem; }
+    input[type="text"] {
       min-block-size: 32px;
-      padding: 0.3rem 0.6rem;
-      background-color: var(--surface);
+      padding: 4px 8px;
+      font-family: ui-monospace, Menlo, Consolas, monospace;
+      font-size: 0.95rem;
+      border: 1px solid #999;
+      border-radius: 3px;
+      background: #fff;
+      color: #111;
+      width: 220px;
+      max-width: 100%;
     }
-
-    .chip-btn.is-sans {
-      font-family: var(--font-sans);
+    button {
+      font: inherit;
+      font-size: 0.9rem;
+      min-block-size: 32px;
+      padding: 4px 10px;
+      border: 1px solid #999;
+      border-radius: 3px;
+      background: #fff;
+      color: #111;
+      cursor: pointer;
     }
-
-    /* Search result banner */
-    .result-banner {
-      padding: 0.75rem 0.9rem;
-      margin-bottom: 0.9rem;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background-color: var(--surface);
-      font-size: 0.9375rem;
+    button:hover:not(:disabled) { background: #f3f3f3; }
+    button:disabled { opacity: 0.45; cursor: default; }
+    button[aria-pressed="true"] {
+      background: #111;
+      color: #fff;
+      border-color: #111;
     }
-
-    .result-banner.is-found {
-      border-color: var(--ok-border);
-      background-color: var(--ok-bg);
-    }
-
-    .result-banner.is-miss {
-      border-color: var(--border-strong);
-      background-color: var(--surface-muted);
-    }
-
-    .result-banner.is-error {
-      border-color: var(--danger-border);
-      background-color: var(--danger-bg);
-      color: var(--danger);
-    }
-
-    .result-headline {
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .result-sub {
-      margin-top: 0.25rem;
-      font-size: 0.875rem;
-      color: var(--text-muted);
-    }
-
-    .result-banner.is-error .result-sub {
-      color: var(--danger);
-    }
-
-    .context-strip {
-      margin-top: 0.5rem;
-      padding: 0.4rem 0.6rem;
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      font-family: var(--font-mono);
-      font-variant-numeric: tabular-nums;
-      font-size: 0.875rem;
-      letter-spacing: 0.04em;
-      color: var(--text-muted);
+    button[aria-pressed="true"]:hover { background: #222; }
+    .chip { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.85rem; }
+    .chip.is-sans { font-family: system-ui, sans-serif; }
+    .muted { color: #555; font-size: 0.9rem; }
+    .result { margin: 0.75rem 0; }
+    .result-head { font-weight: 600; }
+    .result.is-error .result-head,
+    .result.is-error .result-sub { color: #b00; }
+    .result-sub { margin-top: 0.2rem; font-size: 0.9rem; color: #555; }
+    .context-line {
+      margin-top: 0.35rem;
+      font-family: ui-monospace, Menlo, Consolas, monospace;
+      font-size: 0.88rem;
+      color: #444;
       overflow-x: auto;
       white-space: nowrap;
     }
-
-    .context-strip strong {
-      background-color: var(--accent);
-      color: #ffffff;
-      padding: 0.05rem 0.25rem;
-      border-radius: 3px;
-      font-weight: 700;
-    }
-
-    /* Digit viewer */
-    .viewer-shell {
-      border: 1px solid var(--border-strong);
-      border-radius: 8px;
-      background-color: var(--surface);
-      overflow: hidden;
-    }
-
-    .viewer-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.45rem 0.8rem;
-      border-bottom: 1px solid var(--border);
-      background-color: var(--surface-muted);
-      font-family: var(--font-mono);
-      font-size: 0.8125rem;
-      color: var(--text-muted);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .viewer-title {
-      font-weight: 600;
-      color: var(--text);
-    }
-
-    .digit-viewer {
-      max-height: 175px;
-      overflow-y: auto;
-      padding: 0.8rem 0.9rem;
-      font-family: var(--font-mono);
-      font-variant-numeric: tabular-nums;
-      font-size: 0.9375rem;
-      line-height: 1.68;
-      letter-spacing: 0.06em;
-      word-break: break-all;
-      color: var(--text);
-      scrollbar-gutter: stable;
-    }
-
-    .int-prefix {
-      font-weight: 700;
-      color: var(--accent);
-    }
-
-    /* CSS Custom Highlight API styles */
-    ::highlight(pi-match-primary) {
-      background-color: #1d4ed8;
-      color: #ffffff;
-    }
-
-    ::highlight(pi-match-other) {
-      background-color: #dbeafe;
-      color: #1e3a8a;
-      text-decoration: underline;
-    }
-
-    /* Fallback <mark> styles */
+    .context-line strong,
     mark.match-primary {
-      background-color: var(--accent);
-      color: #ffffff;
-      border-radius: 2px;
-    }
-
-    mark.match-other {
-      background-color: var(--accent-soft);
-      color: var(--accent-soft-text);
+      background: #ffe066;
+      color: #111;
       text-decoration: underline;
-      border-radius: 2px;
     }
-
-    .inline-caption {
-      margin-top: 0.9rem;
-      font-size: 0.9375rem;
-      color: var(--text-muted);
+    mark.match-other { background: #e5e5e5; color: #111; }
+    ::highlight(pi-primary),
+    ::highlight(cmp-primary) {
+      background-color: #ffe066;
+      color: #111;
+      text-decoration: underline;
     }
-
-    /* Challenge 2: Toggle & playable prompt */
-    .toggle-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.75rem;
-      margin-bottom: 0.9rem;
+    ::highlight(pi-other),
+    ::highlight(cmp-other) {
+      background-color: #e5e5e5;
+      color: #111;
     }
-
-    .segmented {
-      display: inline-flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
+    .viewer-caption {
+      margin: 0.75rem 0 0.25rem;
+      font-family: ui-monospace, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+      color: #555;
     }
-
-    .toggle-btn {
-      font-family: var(--font-mono);
-      font-size: 0.9rem;
-      min-block-size: 40px;
-      padding: 0.5rem 0.9rem;
-      border-radius: 6px;
-    }
-
-    .toggle-btn[aria-pressed="true"] {
-      background-color: var(--accent);
-      border-color: var(--accent);
-      color: #ffffff;
-    }
-
-    .toggle-btn[aria-pressed="true"]:hover {
-      background-color: var(--accent-hover);
-      border-color: var(--accent-hover);
-    }
-
-    .try-prompt {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.45rem;
-      font-size: 0.9375rem;
-      color: var(--text);
-    }
-
-    .mirror-notice {
-      margin-bottom: 1rem;
-      padding: 0.6rem 0.85rem;
-      border-radius: 6px;
-      border: 1px solid var(--danger-border);
-      background-color: var(--danger-bg);
-      color: var(--danger);
-      font-size: 0.9rem;
-      font-weight: 500;
-    }
-
-    .mirror-notice[hidden] {
-      display: none;
-    }
-
-    /* Pure HTML/CSS frequency bar chart */
-    .chart-card {
-      margin: 1rem 0 1.25rem;
-      padding: 1rem 1rem 0.85rem;
-      border: 1px solid var(--border-strong);
-      border-radius: 8px;
-      background-color: var(--surface);
-    }
-
-    .chart-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 0.5rem;
-      margin-bottom: 0.9rem;
-      font-size: 0.875rem;
-    }
-
-    .chart-title {
-      font-weight: 600;
-      color: var(--text);
-    }
-
-    .chart-scale {
-      font-family: var(--font-mono);
+    .digit-viewer {
+      max-height: 150px;
+      overflow-y: auto;
+      padding: 0.6rem;
+      border: 1px solid #ccc;
+      font-family: ui-monospace, Menlo, Consolas, monospace;
       font-variant-numeric: tabular-nums;
-      font-size: 0.78rem;
-      color: var(--text-muted);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      word-break: break-all;
     }
+    .int-prefix { font-weight: 700; }
 
-    .chart-wrap {
-      position: relative;
-      padding-top: 1.4rem;
-      padding-right: 2.3rem;
+    /* Bare HTML/CSS bar chart */
+    figure { margin: 1.25rem 0; }
+    .chart-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.4rem;
+      font-size: 0.9rem;
     }
-
+    .chart-wrap { position: relative; padding-top: 1.25rem; padding-right: 2.2rem; }
     .chart-plot {
       position: relative;
-      height: 180px;
-      border-bottom: 1px solid var(--border-strong);
+      height: 160px;
+      border-bottom: 1px solid #999;
     }
-
     .ref-line {
       position: absolute;
       left: 0;
-      right: -2.3rem;
-      bottom: calc(10 / var(--max-pct) * 100%);
-      border-top: 1.5px dashed #71717a;
+      right: -2.2rem;
+      bottom: calc(10 / var(--max-pct, 20) * 100%);
+      border-top: 1px dashed #888;
       pointer-events: none;
       z-index: 2;
-      transition: bottom 320ms ease-out;
     }
-
     .ref-label {
       position: absolute;
       right: 0;
       top: -0.65rem;
-      padding: 0 0.2rem;
-      background-color: var(--surface);
-      font-family: var(--font-mono);
-      font-variant-numeric: tabular-nums;
+      background: #fff;
+      padding-left: 3px;
+      font-family: ui-monospace, Menlo, Consolas, monospace;
       font-size: 0.72rem;
-      color: var(--text-muted);
+      color: #555;
     }
-
     .bars-grid {
       position: relative;
       z-index: 1;
       height: 100%;
       display: grid;
       grid-template-columns: repeat(10, 1fr);
-      gap: 0.4rem;
+      gap: 0.35rem;
       align-items: end;
     }
-
     .bar-col {
       height: 100%;
       display: flex;
@@ -513,288 +175,235 @@
       justify-content: flex-end;
       align-items: center;
     }
-
     .bar-pct {
-      font-family: var(--font-mono);
+      font-family: ui-monospace, Menlo, Consolas, monospace;
       font-variant-numeric: tabular-nums;
       font-size: 0.72rem;
-      line-height: 1.2;
-      color: var(--text-muted);
-      margin-bottom: 0.25rem;
+      color: #555;
+      margin-bottom: 2px;
       white-space: nowrap;
     }
-
-    .bar-col.is-zero .bar-pct {
-      color: var(--danger);
-      font-weight: 600;
-    }
-
+    .bar-col.is-zero .bar-pct { color: #b00; font-weight: 600; }
     .bar-fill {
       width: 100%;
-      max-width: 38px;
-      height: calc(var(--pct, 0) / var(--max-pct) * 100%);
-      background-color: var(--accent);
-      border-radius: 3px 3px 0 0;
-      transition: height 320ms ease-out, background-color 200ms ease-out;
+      max-width: 36px;
+      height: calc(var(--pct, 0) / var(--max-pct, 20) * 100%);
+      background: #333;
     }
-
-    .bar-col.is-zero .bar-fill {
-      min-height: 2px;
-      background-color: var(--danger-border);
-    }
-
+    .bar-col.is-zero .bar-fill { min-height: 2px; background: #ddd; }
     .digit-axis {
       display: grid;
       grid-template-columns: repeat(10, 1fr);
-      gap: 0.4rem;
-      margin-top: 0.4rem;
-    }
-
-    .digit-tick {
-      text-align: center;
-      font-family: var(--font-mono);
-      font-variant-numeric: tabular-nums;
-      font-size: 0.875rem;
-      font-weight: 600;
-      color: var(--text);
-    }
-
-    .chart-caption {
-      margin-top: 0.85rem;
-      font-size: 0.875rem;
-      color: var(--text-muted);
-    }
-
-    /* Punchline callout */
-    .callout {
-      padding: 0.95rem 1.05rem;
-      background-color: var(--surface-muted);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--text);
-      border-radius: 6px;
-      font-size: 0.95rem;
-    }
-
-    .callout ul {
-      margin: 0 0 0.65rem;
-      padding-left: 1.2rem;
-    }
-
-    .callout li+li {
+      gap: 0.35rem;
       margin-top: 0.25rem;
     }
-
-    code {
-      font-family: var(--font-mono);
-      font-size: 0.88em;
-      background-color: var(--surface-muted);
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      padding: 0.05rem 0.3rem;
+    .digit-tick {
+      text-align: center;
+      font-family: ui-monospace, Menlo, Consolas, monospace;
+      font-size: 0.85rem;
     }
-
-    .callout code {
-      background-color: var(--surface);
+    figcaption { margin-top: 0.5rem; font-size: 0.88rem; color: #555; }
+    blockquote {
+      margin: 1.25rem 0;
+      padding-left: 1rem;
+      border-left: 2px solid #ccc;
     }
-
-    footer {
-      margin-top: 3rem;
-      padding-top: 1.25rem;
-      border-top: 1px solid var(--border);
-      font-size: 0.8125rem;
-      color: var(--text-muted);
-    }
-
+    blockquote ul { margin: 0 0 0.6rem; padding-left: 1.2rem; }
+    footer { margin-top: 2.5rem; font-size: 0.82rem; color: #555; }
     @media (pointer: coarse) {
-
-      button,
-      .search-field input {
-        min-block-size: 44px;
-      }
-
-      .chip-btn {
-        min-block-size: 38px;
-      }
+      button, input[type="text"] { min-block-size: 40px; }
     }
-
-    @media (max-width: 520px) {
-      .page {
-        padding: 1.75rem 1rem 3rem;
-      }
-
-      .chart-wrap {
-        padding-right: 1.9rem;
-      }
-
-      .ref-line {
-        right: -1.9rem;
-      }
-
-      .bars-grid,
-      .digit-axis {
-        gap: 0.22rem;
-      }
-
-      .bar-pct {
-        font-size: 0.64rem;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-
-      button,
-      .ref-line,
-      .bar-fill {
-        transition: none;
-      }
+    @media (max-width: 500px) {
+      .bars-grid, .digit-axis { gap: 0.2rem; }
+      .bar-pct { font-size: 0.62rem; }
     }
   </style>
 </head>
-
 <body>
-  <div class="page">
-    <header>
-      <h1>Does Pi really have everything in it?</h1>
-      <p class="lead">
-        You've probably heard the claim: Pi goes on forever and never repeats, so your birthday, your PIN, and the
-        entire works of Shakespeare must be hiding in there somewhere. Let's test that.
+  <header>
+    <h1>Does Pi really have everything in it?</h1>
+    <p>
+      You've probably heard the claim: Pi goes on forever and never repeats, so your birthday, your PIN, and the complete works of Shakespeare must be hiding in there somewhere. Let's test if that's actually true.
+    </p>
+  </header>
+
+  <main>
+    <section aria-labelledby="ch1-heading">
+      <h2 id="ch1-heading">1. Find yourself in Pi</h2>
+      <p class="muted">
+        Search the first 10,000 digits after the decimal point for a birthday, a PIN, or any sequence of digits.
       </p>
-    </header>
 
-    <main>
-      <section aria-labelledby="ch1-heading">
-        <h2 id="ch1-heading">1. Find yourself in Pi</h2>
-        <p class="section-prompt">
-          Search the first 10,000 digits after the decimal point for a birthday, a PIN, or any run of digits.
-        </p>
+      <form id="pi-search-form" novalidate>
+        <label for="pi-search">Search the first 10,000 digits of Pi</label>
+        <div class="row">
+          <input
+            id="pi-search"
+            type="text"
+            inputmode="numeric"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="e.g. 0704 or 2026"
+          >
+          <button type="submit">Search</button>
+          <button type="button" id="pi-clear-btn">Clear</button>
+        </div>
+      </form>
 
-        <form id="search-form" class="search-form" novalidate>
-          <div class="search-field">
-            <label for="digit-search">Find a digit sequence</label>
-            <input id="digit-search" type="text" inputmode="numeric" autocomplete="off" spellcheck="false"
-              placeholder="e.g. 0704 or 2026">
+      <div class="row" role="group" aria-label="Quick-try sequences">
+        <span class="muted">Try:</span>
+        <button type="button" class="chip is-sans" id="btn-random-pin">Random 4-digit PIN</button>
+        <button type="button" class="chip" data-pi-query="2026">2026</button>
+        <button type="button" class="chip" data-pi-query="999999">999999</button>
+        <button type="button" class="chip" data-pi-query="6969">6969</button>
+        <button type="button" class="chip" data-pi-query="12345">12345</button>
+      </div>
+
+      <div id="pi-result" class="result" aria-live="polite">
+        <div class="result-head">Enter a number above or click an example to search inside Pi.</div>
+      </div>
+
+      <div class="viewer-caption">Pi = 3.14159... (first 10,000 fractional digits)</div>
+      <div
+        id="pi-viewer"
+        class="digit-viewer"
+        role="region"
+        aria-label="First 10,000 fractional digits of Pi"
+        tabindex="0"
+      ><span class="int-prefix">3.</span><span id="pi-stream"></span></div>
+
+      <p style="margin-top: 0.9rem;">
+        Short numbers show up fast. Longer ones just seem like they need more digits. That's why the myth sounds so convincing: if Pi goes on forever without repeating, every number has to show up eventually, right?
+      </p>
+    </section>
+
+    <hr>
+
+    <section aria-labelledby="ch2-heading">
+      <h2 id="ch2-heading">2. Break the myth</h2>
+      <p>
+        To test that logic, build a number with a simple rule: put a <code>1</code>, then one <code>0</code>, then a <code>1</code>, then two <code>0</code>s, then three <code>0</code>s, and keep adding one more zero every time:
+      </p>
+      <p><code>0. 10 100 1000 10000 100000 ...</code></p>
+      <p class="muted">
+        People often mix up <strong>having a pattern</strong> with <strong>repeating</strong>. A rational fraction gets stuck looping the same fixed chunk forever (like <code>0.142857 142857...</code>). Here the gap of zeros grows by one each time, so it can never loop. That makes <code>0.1010010001...</code> irrational.
+      </p>
+
+      <div class="row" role="group" aria-label="Choose irrational number">
+        <button type="button" id="toggle-pi" aria-pressed="true">Pi (3.14159...)</button>
+        <button type="button" id="toggle-nonnormal" aria-pressed="false">0.1010010001...</button>
+      </div>
+
+      <p class="muted">
+        <em>Try searching for <code>2</code> or your birthday in the second number.</em>
+      </p>
+
+      <form id="cmp-search-form" class="row" novalidate>
+        <label for="cmp-search" class="visually-hidden">Test sequence in selected number</label>
+        <input
+          id="cmp-search"
+          type="text"
+          inputmode="numeric"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="e.g. 2 or your birthday"
+        >
+        <button type="submit">Test</button>
+        <button type="button" class="chip" data-cmp-query="2">2</button>
+        <button type="button" class="chip" data-cmp-query="7">7</button>
+        <button type="button" class="chip" data-cmp-query="101">101</button>
+        <button type="button" class="chip" data-cmp-query="11">11</button>
+      </form>
+
+      <div id="cmp-result" class="result" aria-live="polite">
+        <div class="result-head">Switch to <code>0.1010010001...</code> or test a number above.</div>
+      </div>
+
+      <div id="cmp-viewer-label" class="viewer-caption">Pi = 3.14159... (first 10,000 fractional digits)</div>
+      <div
+        id="cmp-viewer"
+        class="digit-viewer"
+        role="region"
+        aria-label="First 10,000 fractional digits of selected number"
+        tabindex="0"
+      ><span id="cmp-prefix" class="int-prefix">3.</span><span id="cmp-stream"></span></div>
+
+      <figure id="chart-card">
+        <div class="chart-top">
+          <div class="row" style="margin-bottom: 0;">
+            <strong>Digit frequency</strong>
+            <span class="row" style="margin-bottom: 0;" role="group" aria-label="Sample size">
+              <button type="button" data-sample="100" aria-pressed="false">100</button>
+              <button type="button" data-sample="1000" aria-pressed="false">1,000</button>
+              <button type="button" data-sample="10000" aria-pressed="true">10,000</button>
+            </span>
           </div>
-          <button type="submit" class="btn-primary">Search</button>
-        </form>
-
-        <div class="quick-row" role="group" aria-label="Quick-try sequences">
-          <span class="quick-label">Try:</span>
-          <button type="button" class="chip-btn is-sans" id="btn-random-pin">Random 4-digit PIN</button>
-          <button type="button" class="chip-btn" data-query="2026">2026</button>
-          <button type="button" class="chip-btn" data-query="999999">999999</button>
-          <button type="button" class="chip-btn" data-query="6969">6969</button>
-          <button type="button" class="chip-btn" data-query="12345">12345</button>
+          <span id="chart-scale" class="muted">Y-axis: 0-20%</span>
         </div>
 
-        <div id="search-result" class="result-banner is-miss" aria-live="polite">
-          <div class="result-headline">Type any digits above or pick a quick example to jump inside &pi;.</div>
-        </div>
-
-        <div class="viewer-shell">
-          <div class="viewer-bar">
-            <span id="viewer-label" class="viewer-title">&pi; = 3.14159&hellip;</span>
-            <span>10,000 fractional digits</span>
-          </div>
-          <div id="digit-viewer" class="digit-viewer" role="region" aria-label="First 10,000 fractional digits"
-            tabindex="0"><span id="int-prefix" class="int-prefix">3.</span><span id="digit-stream"></span></div>
-        </div>
-
-        <p class="inline-caption">
-          Short sequences show up almost effortlessly. That's where people usually make the jump: if Pi goes on forever
-          without repeating, doesn't it have to contain <em>literally everything</em>?
-        </p>
-      </section>
-
-      <section aria-labelledby="ch2-heading">
-        <h2 id="ch2-heading">2. Break the myth</h2>
-
-        <div class="toggle-row">
-          <div class="segmented" role="group" aria-label="Choose irrational number">
-            <button type="button" id="toggle-pi" class="toggle-btn" aria-pressed="true">Pi (3.14159...)</button>
-            <button type="button" id="toggle-nonnormal" class="toggle-btn" aria-pressed="false">0.1010010001...</button>
-          </div>
-          <div class="try-prompt">
-            <span><em>Try searching for &lsquo;2&rsquo; or your birthday in the second number.</em></span>
-            <button type="button" id="btn-try-two" class="chip-btn">Try &ldquo;2&rdquo;</button>
-          </div>
-        </div>
-
-        <div id="mirror-notice" class="mirror-notice" aria-live="polite" hidden></div>
-
-        <figure class="chart-card" id="chart-card">
-          <div class="chart-header">
-            <span class="chart-title">Digit frequency (first 10,000 digits)</span>
-            <span id="chart-scale" class="chart-scale">Y-axis: 0&ndash;20%</span>
-          </div>
-
-          <div class="chart-wrap">
-            <div class="chart-plot">
-              <div class="ref-line" aria-hidden="true">
-                <span class="ref-label">10%</span>
-              </div>
-              <div class="bars-grid" id="bars-grid" aria-hidden="true"></div>
+        <div class="chart-wrap">
+          <div class="chart-plot">
+            <div class="ref-line" aria-hidden="true">
+              <span class="ref-label">10%</span>
             </div>
-            <div class="digit-axis" aria-hidden="true">
-              <span class="digit-tick">0</span>
-              <span class="digit-tick">1</span>
-              <span class="digit-tick">2</span>
-              <span class="digit-tick">3</span>
-              <span class="digit-tick">4</span>
-              <span class="digit-tick">5</span>
-              <span class="digit-tick">6</span>
-              <span class="digit-tick">7</span>
-              <span class="digit-tick">8</span>
-              <span class="digit-tick">9</span>
-            </div>
+            <div class="bars-grid" id="bars-grid" aria-hidden="true"></div>
           </div>
-
-          <figcaption id="chart-caption" class="chart-caption">
-            Each digit 0 - 9 hovers right around the dashed 10 % line roughly 1,000 appearances each.
-          </figcaption>
-
-          <table class="visually-hidden">
-            <caption>Digit counts and percentages in the first 10,000 fractional digits</caption>
-            <thead>
-              <tr>
-                <th scope="col">Digit</th>
-                <th scope="col">Count</th>
-                <th scope="col">Share</th>
-              </tr>
-            </thead>
-            <tbody id="chart-a11y-body"></tbody>
-          </table>
-        </figure>
-
-        <div class="callout">
-          <ul>
-            <li><strong>Irrational</strong> = goes on forever without repeating.</li>
-            <li><strong>Normal</strong> = every finite sequence appears with equal probability.</li>
-          </ul>
-          <p>
-            <code>0.1010010001...</code> is definitely irrational (the blocks of zeros grow by one each time, so it can
-            never repeat), yet it doesn't even contain a single <code>2</code>. Forever without repeating does not
-            guarantee everything is inside.
-          </p>
+          <div class="digit-axis" aria-hidden="true">
+            <span class="digit-tick">0</span>
+            <span class="digit-tick">1</span>
+            <span class="digit-tick">2</span>
+            <span class="digit-tick">3</span>
+            <span class="digit-tick">4</span>
+            <span class="digit-tick">5</span>
+            <span class="digit-tick">6</span>
+            <span class="digit-tick">7</span>
+            <span class="digit-tick">8</span>
+            <span class="digit-tick">9</span>
+          </div>
         </div>
-      </section>
 
-      <section aria-labelledby="wrap-heading">
-        <h2 id="wrap-heading">So&hellip; is Pi actually normal?</h2>
-        <p>
-          Mathematicians have computed over 100 trillion digits of Pi, and that frequency chart stays eerily flat
-          every single digit from <code>0</code> to <code>9</code> hugs 10%, every two-digit pair hugs 1%, and
-          every finite sequence people check shows up right on schedule. By every test we can run, Pi <em>acts</em>
-          completely normal.
-        </p>
-        <p>
-          Here's the twist: <strong>nobody in history has actually proven Pi is normal.</strong> For all we know for
-          sure, after some unimaginably huge number of digits, Pi could suddenly stop using the digit <code>7</code>
-          forever. Almost every mathematician suspects Pi is normal but we just still don't know how to prove it.
-        </p>
-      </section>
-    </main>
+        <figcaption id="chart-caption"></figcaption>
 
-  </div>
+        <table class="visually-hidden">
+          <caption>Digit counts and percentages in the selected sample</caption>
+          <thead>
+            <tr>
+              <th scope="col">Digit</th>
+              <th scope="col">Count</th>
+              <th scope="col">Share</th>
+            </tr>
+          </thead>
+          <tbody id="chart-a11y-body"></tbody>
+        </table>
+      </figure>
+
+      <blockquote>
+        <ul>
+          <li><strong>Irrational</strong> = goes on forever without repeating a fixed loop.</li>
+          <li><strong>Normal</strong> = every digit appears 10% of the time, every 2-digit pair appears 1% of the time, and every <em>k</em>-digit sequence appears with equal probability (1 in 10<sup><em>k</em></sup>).</li>
+        </ul>
+        <p>
+          <code>0.1010010001...</code> is irrational, yet it never uses the digit <code>2</code>. Going on forever without repeating is not enough. To contain everything, a number has to be <strong>normal</strong>.
+        </p>
+      </blockquote>
+    </section>
+
+    <hr>
+
+    <section aria-labelledby="wrap-heading">
+      <h2 id="wrap-heading">So... is Pi actually normal?</h2>
+      <p>
+        Mathematicians have computed over 100 trillion digits of Pi, and the chart stays flat the whole way. Every digit <code>0</code>-<code>9</code> sits right around 10%, every two-digit pair around 1%, and every sequence people check shows up about as often as random chance predicts. As far as we can measure, Pi <em>acts</em> normal.
+      </p>
+      <p>
+        <strong>Nobody in history has actually proven Pi is normal.</strong> Checking trillions of digits only tells us about the start, never about infinity. For all we know, way out past some huge number of digits, Pi could stop using the digit <code>7</code> forever. Because Pi comes from geometry instead of a rule about its digits, connecting a circle to its base-10 digits is notoriously hard. Almost every mathematician thinks Pi is normal, we just can't prove it yet.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    All 10,000 digits of Pi are computed in your browser with <code>BigInt</code> and Machin's formula.
+  </footer>
 
   <script>
     (() => {
@@ -840,9 +449,10 @@
         return chunks.join("").slice(0, digits);
       }
 
-      function countDigits(fracStr) {
+      function countDigits(fracStr, limit) {
         const counts = new Array(10).fill(0);
-        for (let i = 0; i < fracStr.length; i++) {
+        const n = Math.min(limit, fracStr.length);
+        for (let i = 0; i < n; i++) {
           counts[fracStr.charCodeAt(i) - 48]++;
         }
         return counts;
@@ -851,48 +461,76 @@
       const datasets = {
         pi: {
           prefix: "3.",
-          label: "\u03c0 = 3.14159\u2026",
+          label: "Pi = 3.14159...",
           digits: "",
-          counts: new Array(10).fill(0),
+          countsBySample: {},
           maxPct: 20
         },
         nonnormal: {
           prefix: "0.",
-          label: "0.1010010001\u2026",
+          label: "0.1010010001...",
           digits: "",
-          counts: new Array(10).fill(0),
+          countsBySample: {},
           maxPct: 100
         }
       };
 
       const state = {
-        mode: "pi",
-        rawInput: "",
-        query: "",
         ready: false,
-        textNodes: []
+        piRaw: "",
+        piMatches: [],
+        piActiveIdx: 0,
+        cmpMode: "pi",
+        cmpRaw: "",
+        cmpMatches: [],
+        cmpActiveIdx: 0,
+        sampleSize: 10000
       };
 
       const els = {
-        genStatus: document.getElementById("gen-status"),
-        searchForm: document.getElementById("search-form"),
-        searchInput: document.getElementById("digit-search"),
+        piForm: document.getElementById("pi-search-form"),
+        piInput: document.getElementById("pi-search"),
+        piClearBtn: document.getElementById("pi-clear-btn"),
         randomPinBtn: document.getElementById("btn-random-pin"),
-        quickButtons: Array.from(document.querySelectorAll("[data-query]")),
-        searchResult: document.getElementById("search-result"),
-        viewerLabel: document.getElementById("viewer-label"),
-        digitViewer: document.getElementById("digit-viewer"),
-        intPrefix: document.getElementById("int-prefix"),
-        digitStream: document.getElementById("digit-stream"),
+        piQuickBtns: Array.from(document.querySelectorAll("[data-pi-query]")),
+        piResult: document.getElementById("pi-result"),
+        piViewer: document.getElementById("pi-viewer"),
+        piStream: document.getElementById("pi-stream"),
+
         togglePi: document.getElementById("toggle-pi"),
         toggleNonNormal: document.getElementById("toggle-nonnormal"),
-        tryTwoBtn: document.getElementById("btn-try-two"),
-        mirrorNotice: document.getElementById("mirror-notice"),
+        cmpForm: document.getElementById("cmp-search-form"),
+        cmpInput: document.getElementById("cmp-search"),
+        cmpQuickBtns: Array.from(document.querySelectorAll("[data-cmp-query]")),
+        cmpResult: document.getElementById("cmp-result"),
+        cmpViewerLabel: document.getElementById("cmp-viewer-label"),
+        cmpViewer: document.getElementById("cmp-viewer"),
+        cmpPrefix: document.getElementById("cmp-prefix"),
+        cmpStream: document.getElementById("cmp-stream"),
+
         chartCard: document.getElementById("chart-card"),
+        sampleBtns: Array.from(document.querySelectorAll("[data-sample]")),
         chartScale: document.getElementById("chart-scale"),
         barsGrid: document.getElementById("bars-grid"),
         chartCaption: document.getElementById("chart-caption"),
         chartA11yBody: document.getElementById("chart-a11y-body")
+      };
+
+      const viewers = {
+        pi: {
+          container: els.piViewer,
+          stream: els.piStream,
+          primaryKey: "pi-primary",
+          otherKey: "pi-other",
+          textNode: null
+        },
+        cmp: {
+          container: els.cmpViewer,
+          stream: els.cmpStream,
+          primaryKey: "cmp-primary",
+          otherKey: "cmp-other",
+          textNode: null
+        }
       };
 
       const barCols = [];
@@ -940,13 +578,20 @@
       }
 
       function updateChart() {
-        const ds = datasets[state.mode];
-        els.chartCard.style.setProperty("--max-pct", String(ds.maxPct));
-        els.chartScale.textContent = `Y-axis: 0\u2013${ds.maxPct}%`;
+        const ds = datasets[state.cmpMode];
+        const sample = state.sampleSize;
+        const counts = ds.countsBySample[sample];
 
+        els.chartCard.style.setProperty("--max-pct", String(ds.maxPct));
+        els.chartScale.textContent = `Y-axis: 0-${ds.maxPct}%`;
+
+        let minPct = 100;
+        let maxPct = 0;
         for (let d = 0; d <= 9; d++) {
-          const count = ds.counts[d];
-          const pct = (count / DIGITS) * 100;
+          const count = counts[d];
+          const pct = (count / sample) * 100;
+          if (pct < minPct) minPct = pct;
+          if (pct > maxPct) maxPct = pct;
           const pctLabel = count === 0 ? "0%" : `${pct.toFixed(1)}%`;
 
           const bar = barCols[d];
@@ -958,204 +603,148 @@
           a11yRows[d].tdPct.textContent = pctLabel;
         }
 
-        if (state.mode === "pi") {
-          els.chartCaption.textContent =
-            "Each digit 0\u20139 hovers right around the dashed 10% line \u2014 roughly 1,000 appearances each.";
+        if (state.cmpMode === "pi") {
+          if (sample === 100) {
+            els.chartCaption.textContent =
+              "With only 100 digits, small-sample noise makes the bars bumpy. Click 1,000 and 10,000 to watch them level out near 10%.";
+          } else if (sample === 1000) {
+            els.chartCaption.textContent =
+              `At 1,000 digits, every digit gets closer to the dashed 10% line (${minPct.toFixed(1)}% to ${maxPct.toFixed(1)}%).`;
+          } else {
+            els.chartCaption.textContent =
+              `At 10,000 digits, every digit 0-9 stays close to 10% (${minPct.toFixed(1)}% to ${maxPct.toFixed(1)}%).`;
+          }
         } else {
+          const p0 = ((counts[0] / sample) * 100).toFixed(1);
+          const p1 = ((counts[1] / sample) * 100).toFixed(1);
           els.chartCaption.textContent =
-            "98.6% zeros, 1.4% ones, and literally zero appearances of digits 2 through 9.";
+            `At ${sample.toLocaleString()} digits: ${p0}% zeros, ${p1}% ones, and 0% for digits 2-9. Switch from 100 to 10,000 to watch even the 1s shrink toward 0%.`;
         }
       }
 
-      function refreshCachedTextNodes() {
-        const walker = document.createTreeWalker(els.digitStream, NodeFilter.SHOW_TEXT);
-        const nodes = [];
-        let node = walker.nextNode();
-        while (node) {
-          nodes.push(node);
-          node = walker.nextNode();
-        }
-        state.textNodes = nodes;
+      function refreshTextNode(viewerObj) {
+        const walker = document.createTreeWalker(viewerObj.stream, NodeFilter.SHOW_TEXT);
+        viewerObj.textNode = walker.nextNode();
       }
 
-      function renderViewerText() {
-        const ds = datasets[state.mode];
-        els.viewerLabel.textContent = ds.label;
-        els.intPrefix.textContent = ds.prefix;
-        els.digitStream.textContent = ds.digits;
+      function setViewerDigits(viewerKey, text) {
+        const v = viewers[viewerKey];
+        v.stream.textContent = text;
         if (supportsHighlightAPI) {
-          CSS.highlights.clear();
-          refreshCachedTextNodes();
+          CSS.highlights.delete(v.primaryKey);
+          CSS.highlights.delete(v.otherKey);
+          refreshTextNode(v);
         }
       }
 
-      function centerElementInViewer(rect) {
+      function clearViewerHighlights(viewerKey, fullText) {
+        const v = viewers[viewerKey];
+        if (supportsHighlightAPI) {
+          CSS.highlights.delete(v.primaryKey);
+          CSS.highlights.delete(v.otherKey);
+        } else if (v.stream.childElementCount > 0) {
+          v.stream.textContent = fullText;
+        }
+      }
+
+      function centerInViewer(container, rect) {
         if (!rect) return;
-        const viewer = els.digitViewer;
-        const viewerRect = viewer.getBoundingClientRect();
+        const containerRect = container.getBoundingClientRect();
         const targetTop =
-          viewer.scrollTop +
-          (rect.top - viewerRect.top) -
-          viewer.clientHeight / 2 +
+          container.scrollTop +
+          (rect.top - containerRect.top) -
+          container.clientHeight / 2 +
           rect.height / 2;
-        viewer.scrollTo({
+        container.scrollTo({
           top: Math.max(0, targetTop),
           behavior: prefersReducedMotion.matches ? "auto" : "smooth"
         });
       }
 
-      function clearHighlights() {
+      function highlightMatches(viewerKey, fullText, matches, activeIdx, length) {
+        const v = viewers[viewerKey];
+        if (matches.length === 0) {
+          clearViewerHighlights(viewerKey, fullText);
+          return;
+        }
+
+        const primaryPos = matches[activeIdx];
+
         if (supportsHighlightAPI) {
-          CSS.highlights.clear();
-        } else {
-          const ds = datasets[state.mode];
-          if (els.digitStream.childElementCount > 0) {
-            els.digitStream.textContent = ds.digits;
+          CSS.highlights.delete(v.primaryKey);
+          CSS.highlights.delete(v.otherKey);
+          if (!v.textNode) refreshTextNode(v);
+          const node = v.textNode;
+          if (!node) return;
+
+          const primaryRange = new Range();
+          primaryRange.setStart(node, primaryPos);
+          primaryRange.setEnd(node, primaryPos + length);
+          const primaryHighlight = new Highlight(primaryRange);
+          primaryHighlight.priority = 1;
+          CSS.highlights.set(v.primaryKey, primaryHighlight);
+
+          if (matches.length > 1) {
+            const otherRanges = [];
+            const cap = Math.min(matches.length, MAX_HIGHLIGHT_RANGES);
+            for (let i = 0; i < cap; i++) {
+              if (i === activeIdx) continue;
+              const r = new Range();
+              r.setStart(node, matches[i]);
+              r.setEnd(node, matches[i] + length);
+              otherRanges.push(r);
+            }
+            if (otherRanges.length > 0) {
+              const otherHighlight = new Highlight(...otherRanges);
+              otherHighlight.priority = 0;
+              CSS.highlights.set(v.otherKey, otherHighlight);
+            }
           }
+
+          centerInViewer(v.container, primaryRange.getClientRects()[0]);
+          return;
+        }
+
+        const cap = Math.min(matches.length, MAX_HIGHLIGHT_RANGES);
+        const renderIndices = [];
+        for (let i = 0; i < cap; i++) renderIndices.push(i);
+        if (activeIdx >= cap) renderIndices.push(activeIdx);
+
+        const frag = document.createDocumentFragment();
+        let cursor = 0;
+        let primaryMark = null;
+
+        for (const i of renderIndices) {
+          const pos = matches[i];
+          if (pos > cursor) {
+            frag.append(fullText.slice(cursor, pos));
+          }
+          const mark = document.createElement("mark");
+          mark.className = i === activeIdx ? "match-primary" : "match-other";
+          mark.textContent = fullText.slice(pos, pos + length);
+          if (i === activeIdx) primaryMark = mark;
+          frag.append(mark);
+          cursor = pos + length;
+        }
+        if (cursor < fullText.length) {
+          frag.append(fullText.slice(cursor));
+        }
+
+        v.stream.replaceChildren(frag);
+        if (primaryMark) {
+          centerInViewer(v.container, primaryMark.getBoundingClientRect());
         }
       }
 
-      function findMatchPositions(haystack, needle) {
+      function findAllMatches(haystack, needle) {
         const positions = [];
         if (!needle) return positions;
         let idx = haystack.indexOf(needle);
         while (idx !== -1) {
           positions.push(idx);
-          if (positions.length >= MAX_HIGHLIGHT_RANGES) break;
           idx = haystack.indexOf(needle, idx + needle.length);
         }
         return positions;
-      }
-
-      function applyHighlights(positions, length) {
-        if (positions.length === 0) {
-          clearHighlights();
-          return;
-        }
-
-        if (supportsHighlightAPI) {
-          CSS.highlights.clear();
-          const textNode = state.textNodes[0];
-          if (!textNode) return;
-
-          const firstRange = new Range();
-          firstRange.setStart(textNode, positions[0]);
-          firstRange.setEnd(textNode, positions[0] + length);
-          const primary = new Highlight(firstRange);
-          primary.priority = 1;
-          CSS.highlights.set("pi-match-primary", primary);
-
-          if (positions.length > 1) {
-            const otherRanges = [];
-            for (let i = 1; i < positions.length; i++) {
-              const r = new Range();
-              r.setStart(textNode, positions[i]);
-              r.setEnd(textNode, positions[i] + length);
-              otherRanges.push(r);
-            }
-            const secondary = new Highlight(...otherRanges);
-            secondary.priority = 0;
-            CSS.highlights.set("pi-match-other", secondary);
-          }
-
-          centerElementInViewer(firstRange.getClientRects()[0]);
-          return;
-        }
-
-        const text = datasets[state.mode].digits;
-        const frag = document.createDocumentFragment();
-        let cursor = 0;
-        let firstMark = null;
-
-        for (let i = 0; i < positions.length; i++) {
-          const pos = positions[i];
-          if (pos > cursor) {
-            frag.append(text.slice(cursor, pos));
-          }
-          const mark = document.createElement("mark");
-          mark.className = i === 0 ? "match-primary" : "match-other";
-          mark.textContent = text.slice(pos, pos + length);
-          if (i === 0) firstMark = mark;
-          frag.append(mark);
-          cursor = pos + length;
-        }
-        if (cursor < text.length) {
-          frag.append(text.slice(cursor));
-        }
-
-        els.digitStream.replaceChildren(frag);
-        if (firstMark) {
-          centerElementInViewer(firstMark.getBoundingClientRect());
-        }
-      }
-
-      function expectedDigitsText(len) {
-        if (len === 1) return "A single digit shows up roughly 1,000 times in 10,000 digits.";
-        if (len === 2) return "A 2-digit sequence appears ~100 times on average in 10,000 digits.";
-        if (len === 3) return "A 3-digit sequence appears ~10 times on average in 10,000 digits.";
-        if (len === 4) {
-          return "A 4-digit sequence shows up ~63% of the time in 10,000 digits \u2014 try another PIN or a shorter sequence.";
-        }
-        const expectedLen = Math.pow(10, len).toLocaleString();
-        return `A ${len}-digit sequence takes about ${expectedLen} digits on average to appear once.`;
-      }
-
-      function describeNonNormalMiss(query) {
-        const badDigits = [...new Set(query.split("").filter((ch) => ch >= "2"))];
-        if (badDigits.length > 0) {
-          const noun = badDigits.length === 1 ? "Digit" : "Digits";
-          const verb = badDigits.length === 1 ? "never appears" : "never appear";
-          return `${noun} ${badDigits.join(", ")} ${verb} in 0.1010010001\u2026 \u2014 not in 10,000 digits, and not in 10 trillion.`;
-        }
-        if (query.includes("11")) {
-          return `Every "1" is separated by a strictly growing run of zeros, so "11" never occurs anywhere in 0.1010010001\u2026`;
-        }
-        return `"${query}" isn't in the first 10,000 digits of 0.1010010001\u2026`;
-      }
-
-      function buildContextStrip(digits, pos, len) {
-        const start = Math.max(0, pos - 12);
-        const end = Math.min(digits.length, pos + len + 12);
-        const strip = document.createElement("div");
-        strip.className = "context-strip";
-
-        const before = (start > 0 ? "\u2026" : "0.") + digits.slice(start, pos);
-        if (state.mode === "pi" && start === 0) {
-          strip.append("3." + digits.slice(0, pos));
-        } else {
-          strip.append(before);
-        }
-
-        const strong = document.createElement("strong");
-        strong.textContent = digits.slice(pos, pos + len);
-        strip.append(strong);
-
-        const after = digits.slice(pos + len, end) + (end < digits.length ? "\u2026" : "");
-        strip.append(after);
-        return strip;
-      }
-
-      function setBanner(type, headline, sub, contextEl) {
-        els.searchResult.className = `result-banner ${type}`;
-        const nodes = [];
-
-        const h = document.createElement("div");
-        h.className = "result-headline";
-        h.textContent = headline;
-        nodes.push(h);
-
-        if (sub) {
-          const s = document.createElement("div");
-          s.className = "result-sub";
-          s.textContent = sub;
-          nodes.push(s);
-        }
-
-        if (contextEl) {
-          nodes.push(contextEl);
-        }
-
-        els.searchResult.replaceChildren(...nodes);
       }
 
       function sanitizeQuery(raw) {
@@ -1168,153 +757,380 @@
         return { query: stripped, invalid: false };
       }
 
-      function runSearch() {
-        if (!state.ready) return;
+      function piProbabilityNote(query, found) {
+        const len = query.length;
+        if (query === "999999" && found) {
+          return "A 6-digit sequence has only about a 1% chance in 10,000 digits (average wait: 1,000,000 digits). Six 9s at #762 is unusually early (it's called the Feynman point).";
+        }
+        const trials = Math.max(1, DIGITS - len + 1);
+        const probPct = (1 - Math.pow(1 - Math.pow(10, -len), trials)) * 100;
+        const avgWait = Math.pow(10, len).toLocaleString();
 
-        const { query, invalid } = sanitizeQuery(state.rawInput);
-        state.query = query;
+        if (len === 1) {
+          return "In 10,000 evenly mixed digits, any single digit shows up ~1,000 times on average.";
+        }
+        if (len === 2) {
+          return "In 10,000 evenly mixed digits, any 2-digit sequence shows up ~100 times on average.";
+        }
+        if (len === 3) {
+          return "In 10,000 evenly mixed digits, any 3-digit sequence shows up ~10 times on average.";
+        }
+        if (len === 4) {
+          return found
+            ? "A 4-digit sequence has about a 63% chance of appearing in 10,000 digits (average wait: 10,000 digits)."
+            : "A 4-digit sequence has about a 63% chance in 10,000 digits (average wait: 10,000 digits). Missing here just means you'd need to look farther out.";
+        }
+        const pctText = probPct < 0.1 ? "<0.1%" : `${probPct.toFixed(1)}%`;
+        return found
+          ? `A ${len}-digit sequence only has about a ${pctText} chance in the first 10,000 digits (average wait: ${avgWait} digits).`
+          : `That doesn't mean it isn't in Pi. A ${len}-digit sequence only has about a ${pctText} chance in 10,000 digits, and takes around ${avgWait} digits on average.`;
+      }
+
+      function describeNonNormalMiss(query) {
+        const badDigits = [...new Set(query.split("").filter((ch) => ch >= "2"))];
+        if (badDigits.length > 0) {
+          const noun = badDigits.length === 1 ? "Digit" : "Digits";
+          const verb = badDigits.length === 1 ? "never appears" : "never appear";
+          return `${noun} ${badDigits.join(", ")} ${verb} anywhere in 0.1010010001..., no matter how many digits you check.`;
+        }
+        if (query.includes("11")) {
+          return `Every "1" is followed by a growing run of zeros, so "11" never happens anywhere in 0.1010010001...`;
+        }
+        return `"${query}" isn't in the first 10,000 digits of 0.1010010001... (the blocks of zeros grow past 10,000 digits fast).`;
+      }
+
+      function buildContextLine(prefix, digits, pos, len) {
+        const start = Math.max(0, pos - 12);
+        const end = Math.min(digits.length, pos + len + 12);
+
+        const line = document.createElement("div");
+        line.className = "context-line";
+        line.append((start > 0 ? "..." : prefix) + digits.slice(start, pos));
+
+        const strong = document.createElement("strong");
+        strong.textContent = digits.slice(pos, pos + len);
+        line.append(strong);
+
+        line.append(digits.slice(pos + len, end) + (end < digits.length ? "..." : ""));
+
+        const firstDigit = pos + 1;
+        const lastDigit = pos + len;
+        const rangeLabel =
+          len === 1
+            ? ` (digit #${firstDigit.toLocaleString()})`
+            : ` (digits #${firstDigit.toLocaleString()}-#${lastDigit.toLocaleString()})`;
+        line.append(rangeLabel);
+
+        return line;
+      }
+
+      function renderResult(container, opts) {
+        container.className = opts.isError ? "result is-error" : "result";
+        const nodes = [];
+
+        const head = document.createElement("div");
+        head.className = "result-head";
+        head.textContent = opts.headline;
+        nodes.push(head);
+
+        if (opts.totalMatches > 1) {
+          const stepper = document.createElement("div");
+          stepper.className = "row";
+          stepper.style.marginTop = "0.35rem";
+          stepper.style.marginBottom = "0.2rem";
+
+          const prevBtn = document.createElement("button");
+          prevBtn.type = "button";
+          prevBtn.textContent = "Prev";
+          prevBtn.setAttribute("aria-label", "Previous match");
+          prevBtn.addEventListener("click", () => opts.onStep(-1));
+
+          const counter = document.createElement("span");
+          counter.className = "muted";
+          counter.textContent = `Match ${opts.activeIdx + 1} of ${opts.totalMatches.toLocaleString()}`;
+
+          const nextBtn = document.createElement("button");
+          nextBtn.type = "button";
+          nextBtn.textContent = "Next";
+          nextBtn.setAttribute("aria-label", "Next match");
+          nextBtn.addEventListener("click", () => opts.onStep(1));
+
+          stepper.append(prevBtn, counter, nextBtn);
+          nodes.push(stepper);
+        }
+
+        if (opts.sub) {
+          const sub = document.createElement("div");
+          sub.className = "result-sub";
+          sub.textContent = opts.sub;
+          nodes.push(sub);
+        }
+
+        if (opts.contextEl) {
+          nodes.push(opts.contextEl);
+        }
+
+        container.replaceChildren(...nodes);
+      }
+
+      function renderPiSearchView() {
+        if (!state.ready) return;
+        const ds = datasets.pi;
+        const { query, invalid } = sanitizeQuery(state.piRaw);
+        els.piClearBtn.disabled = state.piRaw.trim().length === 0;
 
         if (invalid) {
-          clearHighlights();
-          els.mirrorNotice.hidden = true;
-          setBanner(
-            "is-error",
-            "\u2715 Digits 0\u20139 only.",
-            "Remove letters or symbols (slashes and dashes in dates are fine)."
-          );
+          state.piMatches = [];
+          clearViewerHighlights("pi", ds.digits);
+          renderResult(els.piResult, {
+            isError: true,
+            headline: "Digits 0-9 only.",
+            sub: "Remove letters or symbols (slashes and dashes in dates are fine)."
+          });
           return;
         }
 
         if (!query) {
-          clearHighlights();
-          els.mirrorNotice.hidden = true;
-          els.digitViewer.scrollTo({ top: 0, behavior: "auto" });
-          setBanner(
-            "is-miss",
-            `Type any digits above or pick a quick example to jump inside ${datasets[state.mode].label}.`
-          );
+          state.piMatches = [];
+          clearViewerHighlights("pi", ds.digits);
+          els.piViewer.scrollTo({ top: 0, behavior: "auto" });
+          renderResult(els.piResult, {
+            headline: "Enter a number above or click an example to search inside Pi."
+          });
           return;
         }
 
-        const ds = datasets[state.mode];
-        const positions = findMatchPositions(ds.digits, query);
-
-        if (positions.length > 0) {
-          applyHighlights(positions, query.length);
-          els.mirrorNotice.hidden = true;
-          const firstIndex = positions[0] + 1;
-          const countText =
-            positions.length >= MAX_HIGHLIGHT_RANGES
-              ? `${MAX_HIGHLIGHT_RANGES}+ matches in the first 10,000 digits`
-              : `${positions.length} ${positions.length === 1 ? "match" : "matches"} in the first 10,000 digits`;
-
-          setBanner(
-            "is-found",
-            `\u2713 Found "${query}" at digit #${firstIndex.toLocaleString()} after the decimal point`,
-            countText,
-            buildContextStrip(ds.digits, positions[0], query.length)
-          );
+        const matches = state.piMatches;
+        if (matches.length > 0) {
+          const pos = matches[state.piActiveIdx];
+          highlightMatches("pi", ds.digits, matches, state.piActiveIdx, query.length);
+          renderResult(els.piResult, {
+            headline: `Found "${query}" at digit #${(pos + 1).toLocaleString()} after the decimal point`,
+            sub: piProbabilityNote(query, true),
+            totalMatches: matches.length,
+            activeIdx: state.piActiveIdx,
+            contextEl: buildContextLine(ds.prefix, ds.digits, pos, query.length),
+            onStep: (dir) => {
+              state.piActiveIdx = (state.piActiveIdx + dir + matches.length) % matches.length;
+              renderPiSearchView();
+            }
+          });
           return;
         }
 
-        clearHighlights();
+        clearViewerHighlights("pi", ds.digits);
+        renderResult(els.piResult, {
+          headline: `"${query}" isn't in the first 10,000 digits of Pi.`,
+          sub: piProbabilityNote(query, false)
+        });
+      }
 
-        if (state.mode === "nonnormal") {
-          const reason = describeNonNormalMiss(query);
-          setBanner("is-error", `\u2715 "${query}" not found in 0.1010010001\u2026`, reason);
-          els.mirrorNotice.textContent = `\u2715 Search for "${query}" failed: ${reason}`;
-          els.mirrorNotice.hidden = false;
-        } else {
-          els.mirrorNotice.hidden = true;
-          setBanner(
-            "is-miss",
-            `"${query}" isn't in the first 10,000 digits of \u03c0.`,
-            expectedDigitsText(query.length)
-          );
+      function runPiSearch(syncCompare) {
+        if (!state.ready) return;
+        const { query, invalid } = sanitizeQuery(state.piRaw);
+        state.piMatches = !invalid && query ? findAllMatches(datasets.pi.digits, query) : [];
+        state.piActiveIdx = 0;
+        renderPiSearchView();
+
+        if (syncCompare && !invalid && query) {
+          els.cmpInput.value = state.piRaw;
+          state.cmpRaw = state.piRaw;
+          runCompareSearch();
         }
       }
 
-      function setMode(nextMode) {
-        if (state.mode === nextMode) return;
-        state.mode = nextMode;
+      function renderCompareSearchView() {
+        if (!state.ready) return;
+        const ds = datasets[state.cmpMode];
+        const { query, invalid } = sanitizeQuery(state.cmpRaw);
+
+        if (invalid) {
+          state.cmpMatches = [];
+          clearViewerHighlights("cmp", ds.digits);
+          renderResult(els.cmpResult, {
+            isError: true,
+            headline: "Digits 0-9 only.",
+            sub: "Remove letters or symbols (slashes and dashes in dates are fine)."
+          });
+          return;
+        }
+
+        if (!query) {
+          state.cmpMatches = [];
+          clearViewerHighlights("cmp", ds.digits);
+          els.cmpViewer.scrollTo({ top: 0, behavior: "auto" });
+          renderResult(els.cmpResult, {
+            headline: "Switch to 0.1010010001... or test a number above."
+          });
+          return;
+        }
+
+        const matches = state.cmpMatches;
+        if (matches.length > 0) {
+          const pos = matches[state.cmpActiveIdx];
+          highlightMatches("cmp", ds.digits, matches, state.cmpActiveIdx, query.length);
+          const countLabel = `${matches.length.toLocaleString()} ${matches.length === 1 ? "match" : "matches"} in the first 10,000 digits`;
+          renderResult(els.cmpResult, {
+            headline: `Found "${query}" at digit #${(pos + 1).toLocaleString()} in ${ds.label}`,
+            sub: countLabel,
+            totalMatches: matches.length,
+            activeIdx: state.cmpActiveIdx,
+            contextEl: buildContextLine(ds.prefix, ds.digits, pos, query.length),
+            onStep: (dir) => {
+              state.cmpActiveIdx = (state.cmpActiveIdx + dir + matches.length) % matches.length;
+              renderCompareSearchView();
+            }
+          });
+          return;
+        }
+
+        clearViewerHighlights("cmp", ds.digits);
+        if (state.cmpMode === "nonnormal") {
+          renderResult(els.cmpResult, {
+            isError: true,
+            headline: `Not in 0.1010010001...: "${query}"`,
+            sub: describeNonNormalMiss(query)
+          });
+        } else {
+          renderResult(els.cmpResult, {
+            headline: `"${query}" isn't in the first 10,000 digits of Pi.`,
+            sub: piProbabilityNote(query, false)
+          });
+        }
+      }
+
+      function runCompareSearch() {
+        if (!state.ready) return;
+        const ds = datasets[state.cmpMode];
+        const { query, invalid } = sanitizeQuery(state.cmpRaw);
+        state.cmpMatches = !invalid && query ? findAllMatches(ds.digits, query) : [];
+        state.cmpActiveIdx = 0;
+        renderCompareSearchView();
+      }
+
+      function setCompareMode(nextMode) {
+        if (state.cmpMode === nextMode) return;
+        state.cmpMode = nextMode;
+
         els.togglePi.setAttribute("aria-pressed", String(nextMode === "pi"));
         els.toggleNonNormal.setAttribute("aria-pressed", String(nextMode === "nonnormal"));
-        renderViewerText();
+
+        const ds = datasets[nextMode];
+        els.cmpViewerLabel.textContent = `${ds.label} (first 10,000 fractional digits)`;
+        els.cmpPrefix.textContent = ds.prefix;
+        setViewerDigits("cmp", ds.digits);
         updateChart();
-        runSearch();
+
+        if (nextMode === "nonnormal" && !sanitizeQuery(state.cmpRaw).query) {
+          els.cmpInput.value = "2";
+          state.cmpRaw = "2";
+        }
+        runCompareSearch();
       }
 
-      function triggerSearchValue(val) {
-        els.searchInput.value = val;
-        state.rawInput = val;
-        runSearch();
+      function setSampleSize(nextSize) {
+        if (state.sampleSize === nextSize) return;
+        state.sampleSize = nextSize;
+        for (const btn of els.sampleBtns) {
+          btn.setAttribute("aria-pressed", String(Number(btn.dataset.sample) === nextSize));
+        }
+        updateChart();
       }
 
       function bindEvents() {
-        let debounceId = 0;
+        let piDebounce = 0;
+        let cmpDebounce = 0;
 
-        els.searchInput.addEventListener("input", () => {
-          state.rawInput = els.searchInput.value;
-          window.clearTimeout(debounceId);
-          debounceId = window.setTimeout(runSearch, 110);
+        els.piInput.addEventListener("input", () => {
+          state.piRaw = els.piInput.value;
+          window.clearTimeout(piDebounce);
+          piDebounce = window.setTimeout(() => runPiSearch(true), 120);
         });
 
-        els.searchForm.addEventListener("submit", (e) => {
+        els.piForm.addEventListener("submit", (e) => {
           e.preventDefault();
-          window.clearTimeout(debounceId);
-          state.rawInput = els.searchInput.value;
-          runSearch();
+          window.clearTimeout(piDebounce);
+          state.piRaw = els.piInput.value;
+          runPiSearch(true);
+        });
+
+        els.piClearBtn.addEventListener("click", () => {
+          window.clearTimeout(piDebounce);
+          els.piInput.value = "";
+          state.piRaw = "";
+          runPiSearch(false);
+          els.piInput.focus();
         });
 
         els.randomPinBtn.addEventListener("click", () => {
           const pin = String(Math.floor(Math.random() * 10000)).padStart(4, "0");
-          triggerSearchValue(pin);
+          els.piInput.value = pin;
+          state.piRaw = pin;
+          runPiSearch(true);
         });
 
-        for (const btn of els.quickButtons) {
+        for (const btn of els.piQuickBtns) {
           btn.addEventListener("click", () => {
-            triggerSearchValue(btn.dataset.query || "");
+            const q = btn.dataset.piQuery || "";
+            els.piInput.value = q;
+            state.piRaw = q;
+            runPiSearch(true);
           });
         }
 
-        els.togglePi.addEventListener("click", () => setMode("pi"));
-        els.toggleNonNormal.addEventListener("click", () => setMode("nonnormal"));
+        els.togglePi.addEventListener("click", () => setCompareMode("pi"));
+        els.toggleNonNormal.addEventListener("click", () => setCompareMode("nonnormal"));
 
-        els.tryTwoBtn.addEventListener("click", () => {
-          if (state.mode !== "nonnormal") {
-            state.mode = "nonnormal";
-            els.togglePi.setAttribute("aria-pressed", "false");
-            els.toggleNonNormal.setAttribute("aria-pressed", "true");
-            renderViewerText();
-            updateChart();
-          }
-          triggerSearchValue("2");
+        els.cmpInput.addEventListener("input", () => {
+          state.cmpRaw = els.cmpInput.value;
+          window.clearTimeout(cmpDebounce);
+          cmpDebounce = window.setTimeout(runCompareSearch, 120);
         });
+
+        els.cmpForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          window.clearTimeout(cmpDebounce);
+          state.cmpRaw = els.cmpInput.value;
+          runCompareSearch();
+        });
+
+        for (const btn of els.cmpQuickBtns) {
+          btn.addEventListener("click", () => {
+            const q = btn.dataset.cmpQuery || "";
+            els.cmpInput.value = q;
+            state.cmpRaw = q;
+            runCompareSearch();
+          });
+        }
+
+        for (const btn of els.sampleBtns) {
+          btn.addEventListener("click", () => {
+            setSampleSize(Number(btn.dataset.sample));
+          });
+        }
       }
 
       function init() {
         buildChartDOM();
         bindEvents();
 
-        const t0 = performance.now();
         datasets.pi.digits = computePiDigits(DIGITS);
-        datasets.pi.counts = countDigits(datasets.pi.digits);
-        const elapsedMs = Math.round(performance.now() - t0);
-
         datasets.nonnormal.digits = computeNonNormalDigits(DIGITS);
-        datasets.nonnormal.counts = countDigits(datasets.nonnormal.digits);
+
+        for (const sample of [100, 1000, 10000]) {
+          datasets.pi.countsBySample[sample] = countDigits(datasets.pi.digits, sample);
+          datasets.nonnormal.countsBySample[sample] = countDigits(datasets.nonnormal.digits, sample);
+        }
 
         state.ready = true;
-        els.genStatus.textContent = `Computed 10,000 digits of \u03c0 live in your browser (${elapsedMs} ms)`;
-
-        renderViewerText();
+        setViewerDigits("pi", datasets.pi.digits);
+        setViewerDigits("cmp", datasets.pi.digits);
+        els.piClearBtn.disabled = true;
         updateChart();
-        triggerSearchValue("2026");
       }
 
       requestAnimationFrame(() => setTimeout(init, 0));
     })();
   </script>
 </body>
-
 </html>
